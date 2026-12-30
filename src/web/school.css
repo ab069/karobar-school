@@ -1,0 +1,178 @@
+/* minmax, or a long hint makes a dialog wider than a phone. */
+dialog form, dialog .field { grid-template-columns: minmax(0, 1fr); }
+hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--rule); }
+h3 { font-size: 1rem; font-weight: 650; }
+small { font-weight: 400; color: var(--ink-soft); }
+td > small, dd > small { display: block; }
+main a { color: inherit; font-weight: 600; }
+.title .due { gap: 1rem; }
+.padded { padding: .9rem 1rem; }
+.panel { display: grid; gap: 1.25rem; justify-items: stretch; }
+.panel > form { justify-items: start; }
+.short-select { width: auto; max-width: 100%; }
+.opened { display: grid; justify-items: start; }
+[dir="rtl"] .arrow:not(.back), [dir="ltr"] .arrow.back { transform: scaleX(-1); }
+.stepper { display: flex; align-items: center; align-self: end; gap: .5rem; }
+.stepper button { display: grid; place-items: center; width: 2.75rem; padding: 0; }
+.stepper strong { min-width: 9.5rem; text-align: center; font-size: 1.1rem; }
+.stepper input { width: auto; }
+.notice { padding: .75rem 1rem; border-inline-start: 4px solid #c98a12; background: var(--paper); }
+.notice ul { margin: .25rem 0 0; padding-inline-start: 1.25rem; }
+.notice button.link { min-height: 2.75rem; }
+.notice li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
+.notice.waiting { max-width: 70rem; margin: 0 auto 1.25rem; }
+.long-list { max-height: 22rem; overflow: auto; }
+.quiet-form button.primary { background: none; color: inherit; border-color: #7b88a8; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
+.wide-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
+.cards article { display: grid; gap: .6rem; align-content: start; }
+.cards header { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.cards header > :first-child { flex: 1; }
+.cards article:not(.padded) { gap: 0; }
+.cards article:not(.padded) > header { padding: .75rem 1rem; border-bottom: 1px solid var(--rule); }
+.cards ul { margin: 0; padding: 0; list-style: none; }
+.cards li > button.plain { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 3.25rem; padding-inline: 1rem; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; text-align: start; }
+.cards li:last-child > button.plain { border-bottom: 0; }
+.cards li small, .sections small { display: block; }
+.sections li > button { flex: none; white-space: nowrap; }
+td > span > small { white-space: nowrap; }
+.sections li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .4rem; border-top: 1px solid var(--rule); }
+.papers td input:not([type]) { width: 5.5rem; }
+.rows.papers :is(th, td) { padding-inline: .4rem; }
+.teaching, .grades { display: grid; gap: .75rem; }
+.grades > div { display: grid; grid-template-columns: 5rem auto 5rem auto 1fr; align-items: center; gap: .5rem; }
+.grades > button { justify-self: start; }
+
+/* A class roll: a page of the register, with the names left of the red line and the marks right of it. */
+.marking { display: grid; gap: 1rem; }
+.roll { margin: 0; padding: 0; list-style: none; }
+.roll li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 3.75rem; padding: .35rem .75rem .35rem 1rem; border-bottom: 1px solid var(--rule); border-inline-start: 4px solid transparent; }
+.roll li:last-child { border-bottom: 0; }
+.roll li > span:first-child { flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+:root[lang="ur"] .roll li > span:first-child { line-height: 2; }
+.roll small { display: block; }
+.roll .marks { display: flex; flex: none; gap: .35rem; }
+.roll .marks button { min-width: 4rem; padding-inline: .5rem; }
+.roll .marks input { width: 5.5rem; text-align: center; font-weight: 650; }
+.roll .marks input[aria-invalid="true"] { border: 2px solid #a81c33; }
+.roll li:is(.absent, .late, .leave) { border-inline-start-color: var(--margin); background: #fff8f9; }
+.roll button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.roll button.absent[aria-pressed="true"], .roll button.leave[aria-pressed="true"] { background: #a81c33; border-color: #a81c33; }
+.save-bar { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding: .75rem 1rem; background: var(--paper); border-top: 2px solid var(--margin); }
+.save-bar p { font-weight: 650; }
+.save-bar small { display: block; }
+.save-bar .problem { flex: 1 1 100%; }
+.save-bar .problem p { font-weight: 550; }
+.save-bar button.primary { min-width: 10rem; }
+
+.register :is(th, td) { padding-inline: .3rem; text-align: center; min-width: 1.9rem; }
+.register :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; padding-inline: .9rem; background: var(--paper); text-align: start; white-space: nowrap; }
+.register th small { display: block; }
+.register abbr { text-decoration: none; }
+.register .off { background: #eef2f8; }
+.register td.absent { color: #a81c33; font-weight: 700; }
+.register td.present { color: var(--ink-soft); }
+
+.account { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; align-items: start; }
+.account .total { display: grid; gap: .75rem; padding: 1rem; }
+.account .total .pay { flex: 1; }
+.about { display: grid; gap: .4rem; }
+.about .actions { margin-top: .4rem; }
+.months details { border-bottom: 1px solid var(--rule); }
+.months details:last-child { border-bottom: 0; }
+.months summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: var(--line); padding: .25rem 1rem; font-weight: 600; cursor: pointer; }
+.months summary::before { content: "+"; width: .75rem; font-weight: 700; }
+.months [open] > summary::before { content: "−"; }
+.months summary > :first-of-type { flex: 1; }
+.months dl { padding: 0 1rem .5rem 2.75rem; }
+[dir="rtl"] .months dl { padding: 0 2.75rem .5rem 1rem; }
+.months dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .15rem; }
+.months small { display: block; }
+.covers { display: grid; gap: .35rem; padding: .6rem .8rem; background: #eef7f2; border-radius: 6px; }
+.covers p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.form.paying > button.primary { background: var(--paid); border-color: var(--paid); min-height: 3.5rem; font-size: 1.15rem; }
+
+.ticket { text-align: start; display: grid; gap: .15rem; font-size: .95rem; }
+.ticket p { display: flex; justify-content: space-between; gap: 1rem; }
+.ticket p.middle { justify-content: center; text-align: center; }
+.ticket p.big { font-size: 1.2rem; font-weight: 700; }
+.ticket p.bold { font-weight: 700; }
+.ticket p > :last-child:not(:first-child) { white-space: nowrap; }
+.ticket hr { margin-block: .3rem; border-top: 1px dashed currentcolor; }
+
+@media (max-width: 40rem) {
+  .roll li { padding-inline: .75rem; }
+  .roll .marks { gap: .25rem; }
+  .roll .marks button { min-width: 3.5rem; padding-inline: .3rem; }
+  .marking .save-bar { margin-inline: -1rem; }
+  .save-bar button.primary { width: 100%; }
+}
+
+/* ---- Paper */
+@page a4 { size: A4 portrait; margin: 10mm; }
+@page a4-wide { size: A4 landscape; margin: 7mm; }
+@media print {
+  .print-only { font-size: 10pt; line-height: 1.35; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root[lang="ur"] .print-only { line-height: 1.9; }
+  .print-only small, .print-only .hint { color: #333; font-size: 8pt; }
+  .print-only:is(.a4, .a4-wide) { max-width: none; }
+  .print-only.a4 { page: a4; }
+  .print-only.a4-wide { page: a4-wide; }
+  .print-only .rows :is(th, td) { height: auto; padding: 1.5mm 2mm; border: .3mm solid #777; color: #000; }
+  .print-only .rows { border-radius: 0; }
+
+  .school-head { display: grid; justify-items: center; gap: 1mm; text-align: center; }
+  .school-head h2 { font-size: 15pt; line-height: 1.25; }
+  :root[lang="ur"] .school-head h2 { line-height: 1.8; }
+  .school-head .kind { font-weight: 700; }
+  .who-is > div { display: flex; justify-content: space-between; gap: 2mm; }
+  .who-is dt { color: #333; }
+  .who-is dd { font-weight: 600; text-align: end; }
+  .signatures { display: flex; gap: 6mm; margin-top: auto; }
+  .signatures p { flex: 1; padding-top: 1.5mm; border-top: .3mm solid #000; text-align: center; }
+  .signatures small { display: block; }
+
+  .print-only .register :is(th, td) { min-width: 0; padding: .6mm .4mm; font-size: 7.5pt; }
+  .print-only .register :is(th, td):first-child { position: static; padding-inline: 1.5mm; white-space: normal; }
+  :root[lang="ur"] .print-only .register th small { display: none; }
+  .print-only .register thead { display: table-header-group; }
+  .print-only .register tr { break-inside: avoid; }
+  .print-only .register { width: 100%; margin-block: 2mm 1mm; table-layout: fixed; }
+  .print-only .register th:first-child { width: 40mm; }
+  .print-only .register th:nth-last-child(-n+3) { width: 13mm; }
+  .holidays { display: flex; flex-wrap: wrap; gap: 0 5mm; margin: 0; padding: 0; list-style: none; font-size: 8pt; }
+
+  .slip-page { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 194mm; break-after: page; }
+  .slip-page:last-child { break-after: auto; }
+  .slip { display: grid; grid-auto-rows: min-content; align-content: start; gap: 2.5mm; padding-inline: 5mm; font-size: 9pt; }
+  .slip + .slip { border-inline-start: .3mm dashed #000; }
+  .slip .school-head h2 { font-size: 12.5pt; }
+  .slip table { width: 100%; border-collapse: collapse; }
+  .slip td { padding: 1.2mm 0; border-bottom: .2mm solid #999; vertical-align: top; }
+  .slip td:last-child { text-align: end; }
+  .slip .pupil td { font-weight: 700; border-bottom-color: #000; }
+  .long .slip { gap: 1.5mm; font-size: 7.5pt; }
+  :root[lang="ur"] .long .slip { line-height: 1.6; }
+  .long .slip td { padding-block: .5mm; }
+  .slip tfoot td { border-top: .5mm solid #000; border-bottom: .5mm solid #000; font-size: 11.5pt; font-weight: 700; }
+  .slip .signatures { margin-top: 10mm; }
+  .slip .printed { font-size: 7pt; text-align: center; }
+
+  .result-card { display: flex; flex-direction: column; gap: 5mm; min-height: 270mm; padding: 5mm; border: .5mm solid #18244a; break-after: page; }
+  .result-card:last-child { break-after: auto; }
+  .result-card .school-head h2 { font-size: 20pt; }
+  .result-card .school-head .kind { font-size: 13pt; }
+  .result-card .who-is { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 10mm; }
+  .result-card .who-is > div { padding-bottom: 1mm; border-bottom: .2mm solid #999; }
+  .result-card tfoot td { font-weight: 700; }
+  .result-card .draft { padding: 1mm; border: .3mm dashed #000; text-align: center; font-weight: 700; }
+  .verdicts { display: grid; grid-template-columns: repeat(5, 1fr); border: .3mm solid #777; }
+  .verdicts > div { padding: 2mm; text-align: center; border-inline-start: .3mm solid #777; }
+  .verdicts > div:first-child { border-inline-start: 0; }
+  .verdicts dt { color: #333; font-size: 8.5pt; }
+  .verdicts dd { font-size: 12.5pt; font-weight: 700; }
+  .steps { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 8.5pt; }
+  .remarks { min-height: 22mm; padding: 2mm; border: .3mm solid #777; }
+  .result-card .signatures { padding-top: 16mm; }
+}

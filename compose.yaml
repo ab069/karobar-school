@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["${BIND:-127.0.0.1}:3000:3000"]
+    environment:
+      DATABASE_URL: postgres://karobar:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/karobar
+      ALLOW_HTTP: ${ALLOW_HTTP:-0}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment: { POSTGRES_USER: karobar, POSTGRES_DB: karobar, POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}" }
+    volumes: ["data:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U karobar"], interval: 5s, retries: 20 }
+  backup:
+    image: postgres:18
+    restart: unless-stopped
+    # Not before the app has made its tables, or the first backup would be empty.
+    depends_on: { app: { condition: service_healthy } }
+    environment: { PGHOST: db, PGUSER: karobar, PGDATABASE: karobar, PGPASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}" }
+    volumes: ["${BACKUP_DIR:-./backups}:/backups"]
+    # Every hour, one file a day, because a shop's computer may be off at night. Written under another name first, so a half-finished backup is never mistaken for a good one.
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          # Nothing to keep before the first person exists, and a system that is being restored must not replace a good file.
+          [ "$$(psql -tAc 'select exists (select from staff)')" = t ] || { sleep 15; continue; }
+          # The number tells installations apart, so a new computer never overwrites the old one's backup of the same day.
+          file=/backups/karobar-$$(date +%Y-%m-%d)-$$(psql -tAc "select right(system_identifier::text, 6) from pg_control_system()").dump
+          if pg_dump -Fc -f /backups/unfinished && mv /backups/unfinished "$$file"; then
+            echo "Saved $$file"
+            find /backups -name 'karobar-*.dump' -mtime +30 -delete
+          else
+            echo "BACKUP FAILED"
+          fi
+          sleep 3600
+        done
+volumes: { data: {} }

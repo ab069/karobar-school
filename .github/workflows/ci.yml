@@ -1,0 +1,45 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+  install:
+    name: Install as the README says
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
+      - run: docker compose up -d --build --wait --wait-timeout 120
+      - run: printf 'Test\nowner\n246810\n' | docker compose exec -T app node src/create-owner.ts
+      - name: Sign in
+        run: |
+          curl --fail --silent --show-error -H 'x-karobar: 1' -H 'content-type: application/json' \
+            -d '{"code":"owner","secret":"246810"}' http://localhost:3000/api/login
+      - name: Restore the backup into an empty database
+        run: |
+          for try in $(seq 60); do ls backups/karobar-*.dump && break; sleep 1; done
+          docker compose exec -T db createdb -U karobar restored
+          docker compose exec -T db pg_restore -U karobar -d restored --exit-on-error < backups/karobar-*.dump
+          docker compose exec -T db psql -U karobar -d restored -c 'select shop_name from settings' | grep 'My shop'
+      - if: failure()
+        run: docker compose logs

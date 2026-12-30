@@ -1,0 +1,9 @@
+{
+  "name": "Karobar School",
+  "short_name": "Karobar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e5ecf6",
+  "theme_color": "#18244a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
